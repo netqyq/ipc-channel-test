@@ -1,11 +1,15 @@
 use ipc_channel::ipc::{IpcOneShotServer, IpcReceiver, IpcSender};
 
 fn main() {
-    let (server, name) = IpcOneShotServer::<(IpcSender<Vec<u8>>, IpcReceiver<Vec<u8>>)>::new().unwrap();
+    let (server, name) =
+        IpcOneShotServer::<(IpcSender<Vec<u8>>, IpcReceiver<Vec<u8>>)>::new().unwrap();
     println!("server name:{}", name);
 
     // Wait for a client to connect and send its channel endpoints.
     println!("Waiting for client to connect...");
+
+    // These two variables, tx_to_client and rx_from_client,
+    //  are the channel endpoints that the client created and sent to the server.
     let (_, (tx_to_client, rx_from_client)) = server.accept().unwrap();
     println!("Client connected!");
 
